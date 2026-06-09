@@ -1,0 +1,14 @@
+name: mlproject
+
+channels:
+  - defaults
+
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - tensorflow
+      - mlflow
+      - scikit-learn
+      - numpy
+      - matplotlib
