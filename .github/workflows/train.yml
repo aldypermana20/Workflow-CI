@@ -24,7 +24,7 @@ jobs:
         python -m pip install --upgrade pip
         pip install mlflow
         # Dependencies will be handled by MLproject or pip install here
-        pip install tensorflow numpy scikit-learn matplotlib
+        pip install tensorflow numpy scikit-learn matplotlib tensorboard
 
     - name: Run MLflow Project
       run: |
