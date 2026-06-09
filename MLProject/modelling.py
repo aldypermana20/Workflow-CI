@@ -33,16 +33,14 @@ def main():
     
     model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
     
-    mlflow.set_experiment("CI_CD_Training")
     mlflow.tensorflow.autolog()
     
-    with mlflow.start_run():
-        print("Training model di CI/CD...")
-        model.fit(X_train, y_train, epochs=2, batch_size=32)
-        
-        # Simpan artifact untuk di-upload oleh GitHub Actions
-        model.save("best_model.keras")
-        print("Model berhasil disimpan sebagai best_model.keras")
+    print("Training model di CI/CD...")
+    model.fit(X_train, y_train, epochs=2, batch_size=32)
+    
+    # Simpan artifact untuk di-upload oleh GitHub Actions
+    model.save("best_model.keras")
+    print("Model berhasil disimpan sebagai best_model.keras")
 
 if __name__ == "__main__":
     main()
